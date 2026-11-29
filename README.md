@@ -1,10 +1,204 @@
-# YinYangYo Legacy Blog
+<div align="center">
 
-Public-facing theme and documentation for a long-running Blogger technology archive (est. 2013).
+<img src="./assets/yinyangyo-archive-banner.svg" alt="YinYangYoHackers retro cyber archive banner, est. 2013" width="100%"/>
 
-- Official website: https://yinyangyohackers.blogspot.com/
-- Platform: Google Blogger, not GitHub Pages or Vercel
-- This public repository intentionally contains **no** posts export, unpublished drafts, API credentials, private contact data or private operations logs.
-- The Blogger XML is a **staged candidate** built from an exported theme, **not verified as installed**. Back up the currently active theme, restore deleted legal pages, and use Blogger's Theme > Restore only after review.
-- Original cover art files are in the private handoff until human review and platform upload.
-- The AI Studio YYYH project is separate and not modified by this theme.
+<br/>
+
+**A time capsule of the internet we grew up with. A tech archive that still has a pulse.**
+
+<sub>ANDROID • WINDOWS • SECURITY LEARNING • INTERNET CULTURE • 2013 → TODAY</sub>
+
+<br/><br/>
+
+[![Explore the Blog](https://img.shields.io/badge/EXPLORE-THE%20ORIGINAL%20BLOG-00cda6?style=for-the-badge&labelColor=071625)](https://yinyangyohackers.blogspot.com/)
+[![Read the 2013 Archive](https://img.shields.io/badge/REWIND-THE%20LEGACY%20ARCHIVE-9d7cf0?style=for-the-badge&labelColor=071625)](https://yinyangyohackers.blogspot.com/#yyh-legacy-archive)
+[![Meet the Creator](https://img.shields.io/badge/CREATOR-VISHWAS%20AITHAL-2faad8?style=for-the-badge&labelColor=071625)](https://github.com/vishwasaithalz)
+
+</div>
+
+---
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### `01 / THE ORIGIN`
+
+**Born in 2013**
+
+A scrappy technology blog from the days of Android experiments, Blogger widgets, Windows tricks, and endless curiosity.
+
+</td>
+<td width="33%" valign="top">
+
+### `02 / THE MISSION`
+
+**Preserve. Repair. Rediscover.**
+
+Keep original article links intact, improve readability, and distinguish legacy how-tos from modern, safe guidance.
+
+</td>
+<td width="33%" valign="top">
+
+### `03 / THE VIBE`
+
+**Old-school web × future tech**
+
+CRT glow. Terminal aesthetics. Pixel-era nostalgia. Modern accessibility. No generic corporate template energy.
+
+</td>
+</tr>
+</table>
+
+## `> SYSTEM BOOT / THE ARCHIVE`
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│  YINYANGYO.EXE                                             │
+│                                                             │
+│  > archive.mount /legacy/2013                              │
+│  > memories.restore --keep-original-urls                   │
+│  > curiosity.enable                                        │
+│                                                             │
+│  [OK] ARCHIVE PRESERVATION                                 │
+│  [OK] ANDROID + WINDOWS + INTERNET HISTORY                 │
+│  [OK] INDEPENDENT WRITING SINCE 2013                       │
+│                                                             │
+│  STATUS: PUBLIC ARCHIVE  |  PLATFORM: BLOGGER              │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## `> CHOOSE YOUR PORTAL`
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🖥️ Windows & PC
+
+Old-school fixes, file recovery, useful system guides and the classic desktop-era rabbit holes.
+
+**[Explore Windows & PC ↗](https://yinyangyohackers.blogspot.com/search/label/PC%20HACKS)**
+
+</td>
+<td width="50%" valign="top">
+
+### 🤖 Android & Mobile
+
+From the experimental Android years to practical privacy, mobile tools and modern device learning.
+
+**[Explore Android ↗](https://yinyangyohackers.blogspot.com/search/label/ANDROID)**
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🛡️ Cybersecurity & Learning
+
+Defensive security, ethical hacking education, internet safety and understanding how systems work.
+
+**[Explore Security ↗](https://yinyangyohackers.blogspot.com/search/label/CYBERSECURITY)**
+
+</td>
+<td width="50%" valign="top">
+
+### 🌐 Internet Time Machine
+
+Widgets, browser culture, social platforms, strange trends and the gloriously chaotic older web.
+
+**[Explore Tips & Internet ↗](https://yinyangyohackers.blogspot.com/search/label/TIPS%20N%20TRICKS)**
+
+</td>
+</tr>
+</table>
+
+## `> FROM THE ORIGINAL DISK`
+
+A small selection of preserved article URLs. These point to the actual Blogger posts rather than duplicate copies in this repository.
+
+| Era | Article | Open |
+|:---|:---|:---|
+| **2013 · May** | Recovering files from USB drives, SD cards, and hard disks | [Read the archive ↗](https://yinyangyohackers.blogspot.com/2013/05/how-to-recover-lost-files-in-hard-disk.html) |
+| **2013 · May** | Hiding files behind images and understanding the limitations | [Read the archive ↗](https://yinyangyohackers.blogspot.com/2013/05/trick-to-hide-files-behind-images.html) |
+| **2013 · May** | Android security tools from the early mobile era | [Read the archive ↗](https://yinyangyohackers.blogspot.com/2013/05/top-10-android-apps-that-turns-your.html) |
+| **2013 · June** | The legendary flying Twitter bird widget | [Read the archive ↗](https://yinyangyohackers.blogspot.com/2013/06/add-stylish-flying-twitter-bird-widget.html) |
+| **2026 · August** | Beginner roadmap for ethical hacking | [Read the guide ↗](https://yinyangyohackers.blogspot.com/2026/08/how-to-start-ethical-hacking-from.html) |
+
+<details>
+<summary><b>💾 Open archive directory / Legacy navigation</b></summary>
+
+<br/>
+
+| Section | Destination |
+|:---|:---|
+| Original archive | [Browse the legacy index](https://yinyangyohackers.blogspot.com/#yyh-legacy-archive) |
+| All published stories | [Homepage](https://yinyangyohackers.blogspot.com/) |
+| Android posts | [Android](https://yinyangyohackers.blogspot.com/search/label/ANDROID) |
+| PC tutorials | [PC Hacks](https://yinyangyohackers.blogspot.com/search/label/PC%20HACKS) |
+| Security | [Cybersecurity](https://yinyangyohackers.blogspot.com/search/label/CYBERSECURITY) |
+| Writer | [Vishwas Aithal](https://github.com/vishwasaithalz) |
+
+</details>
+
+## `> WHAT LIVES IN THIS REPO?`
+
+```text
+YinYangYo-Legacy-Blog/
+├── README.md
+├── assets/
+│   └── yinyangyo-archive-banner.svg
+└── YINYANGYO_LEGACY_BLOGGER_THEME_CANDIDATE.xml
+```
+
+**This is the public-facing theme and presentation repository.** It is not a clone of the live blog's database or a GitHub Pages replacement.
+
+| Component | Purpose | Status |
+|:---|:---|:---|
+| `README.md` | Repository showcase and navigation | Public |
+| `assets/` | Original repository artwork | Public |
+| `YINYANGYO_LEGACY_BLOGGER_THEME_CANDIDATE.xml` | Alternative Blogger theme | **Staged candidate, not confirmed live** |
+| Original Blogger posts | Preserved on Blogger with existing permalinks | Not stored here |
+| Private maintenance records | Backups, inventories, operational scripts | Intentionally excluded |
+
+> [!IMPORTANT]
+> **The live Blogger theme has not been replaced.** The XML in this repository is an experimental candidate, not a verified snapshot of the current published design. This repository refresh changes its GitHub presentation only.
+
+<details>
+<summary><b>🔬 Why the boundaries matter</b></summary>
+
+<br/>
+
+The public repository intentionally does **not** expose original export feeds, unpublished drafts, authentication material, private contact data, or maintenance logs. The actual blog continues to run on **Google Blogger**, with its own navigation, indexed post URLs and content.
+
+Theme experiments are kept separate so a prettier GitHub page doesn't accidentally become a broken live blog. Original art, content changes and theme deployments require independent review.
+
+</details>
+
+## `> THE TIMELINE`
+
+```text
+    2013                  2022                 2026
+     ●─────────────────────●────────────────────●──────────▶
+     │                     │                    │
+     │ first blog era      │ archive survives   │ preservation
+     │ Android + PC hacks  │ new internet       │ safer guides
+     │ classic widgets     │ platforms evolve   │ new visual era
+```
+
+## `> CONNECT TO THE HUMAN`
+
+<div align="center">
+
+[![GitHub](https://img.shields.io/badge/GitHub-vishwasaithalz-172536?style=flat-square&logo=github&logoColor=white)](https://github.com/vishwasaithalz)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Vishwas%20Aithal-0a66c2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vishwas-aithal)
+[![YouTube](https://img.shields.io/badge/YouTube-vishwasaithalz-dc2626?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@vishwasaithalz)
+[![X](https://img.shields.io/badge/X-vishwasaithalz-222e3b?style=flat-square&logo=x&logoColor=white)](https://x.com/vishwasaithalz)
+
+<br/>
+
+**MADE WITH CURIOSITY · ARCHIVED WITH CARE · STILL ONLINE**
+
+<sub>YINYANGYO HACKERS · EST. 2013 · © VISHWAS AITHAL</sub>
+
+</div>
