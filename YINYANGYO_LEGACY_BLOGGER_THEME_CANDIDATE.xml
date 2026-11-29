@@ -352,7 +352,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #71fb
 .yyy-lite .yyy-hero:before,.yyy-lite .yyy-hero:after{display:none}
 .yyy-lite .card:hover,.yyy-lite .navlink:hover{transform:none}
 @media(max-width:1120px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar .search-panel{grid-column:1/-1}.yyy-hero-inner{grid-template-columns:minmax(0,1fr) 225px;gap:16px}}
-@media(max-width:900px){.navinner{justify-content:space-between}.brand{display:inline-flex}.yyy-menu-btn{display:inline-flex}.navinner>.navlink{display:none}.navinner.yyy-open>.navlink{display:flex;width:100%;order:5}.navinner.yyy-open{padding-bottom:15px}.yyy-nav-actions{margin-left:auto}.yyy-hero-inner{grid-template-columns:1fr}.yyy-terminal{display:none}.yyy-hero{min-height:285px}}
+@media(max-width:900px){.navinner{justify-content:space-between}.brand{display:inline-flex}.yyy-menu-btn{display:inline-flex}.navinner>.navlink{display:none}.navinner.yyy-open>.navlink{display:flex;width:100%;order:5}.navinner.yyy-open>.yyy-nav-actions{order:2}.navinner.yyy-open{padding-bottom:15px}.yyy-nav-actions{margin-left:auto}.yyy-hero-inner{grid-template-columns:1fr}.yyy-terminal{display:none}.yyy-hero{min-height:285px}}
 @media(max-width:760px){.wrap{width:calc(100% - 26px)}.brand{font-size:12px}.brand .dim{display:none}.yyy-hero{margin:2px 0 20px;min-height:0;border-radius:18px}.yyy-hero-inner{padding:30px 24px}.yyy-hero h1{font-size:clamp(37px,9vw,55px)}.yyy-hero p{font-size:14px}.yyy-hero-links{margin-top:20px}.cards{grid-template-columns:1fr}.cards.yyy-list .card{display:block}.cards.yyy-list .thumb{height:200px;min-height:0}.sidebar{display:flex}.sectionhead{min-height:0}.yyy-utility-spacer{display:none}.yyy-result-count{width:100%}.navinner .navlink{padding:10px 12px}.yyy-icon-btn{min-height:40px}.postcontent{padding:22px}.article{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}}
 
@@ -369,12 +369,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #71fb
       <a class='navlink ai' expr:href='data:blog.homepageUrl + &quot;search/label/ANDROID&quot;'>Android</a>
       <a class='navlink blueprint' expr:href='data:blog.homepageUrl + &quot;search/label/PC%20HACKS&quot;'>PC Guides</a>
       <a class='navlink tools' expr:href='data:blog.homepageUrl + &quot;search/label/FACEBOOK&quot;'>Internet &amp; Social</a>
-    </div>
-
       <div class='yyy-nav-actions'>
         <button aria-expanded='false' aria-label='Open navigation' class='yyy-icon-btn yyy-menu-btn' id='yyy-menu' type='button'>&#9776; Menu</button>
         <button aria-pressed='false' class='yyy-icon-btn' id='yyy-lite' title='Toggle reduced effects' type='button'>Lite mode</button>
       </div>
+    </div>
   </nav>
 
   <a class='skip-link' href='#yyy-main'>Skip to articles</a>
