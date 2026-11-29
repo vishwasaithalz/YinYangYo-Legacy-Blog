@@ -1,0 +1,18 @@
+name: YYYH Theme Design Validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "YINYANGYO_LEGACY_BLOGGER_THEME_CANDIDATE.xml"
+      - "tests/validate_blogger_theme.py"
+      - ".github/workflows/validate-theme-design.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate theme XML and legacy invariants
+        run: python3 tests/validate_blogger_theme.py
