@@ -271,7 +271,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #71fb
 .navlink{border:1px solid transparent}
 .navlink:hover{border-color:#264257;transform:translateY(-1px)}
 .navlink.active{background:#063c31;color:#86ffe1;border:1px solid #168a71;box-shadow:inset 0 0 19px rgba(0,230,178,.07)}
-.yyy-nav-actions{display:flex;gap:7px;margin-left:9px}
+.yyy-nav-actions{display:flex;gap:7px;margin-left:9px;align-items:center}
 .yyy-icon-btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:37px;padding:8px 13px;border-radius:10px;border:1px solid #2b4358;background:rgba(13,29,45,.85);color:#b7eadc;font:700 12px ui-monospace,monospace}
 .yyy-icon-btn:hover,.yyy-icon-btn[aria-pressed="true"]{background:#0b4037;border-color:#00b38e;color:#fff}
 .yyy-menu-btn{display:none}
@@ -322,6 +322,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #71fb
 .tag{font-size:11px;color:#bad2db}
 .meta{color:#9eb5c8}
 .card .read{color:#75f5d4;font-weight:800}
+.cards .card[hidden]{display:none!important}
 .cards.yyy-list{grid-template-columns:1fr}
 .cards.yyy-list .card{display:grid;grid-template-columns:minmax(155px,33%) minmax(0,1fr)}
 .cards.yyy-list .thumb{height:100%;min-height:218px}
