@@ -50,6 +50,10 @@ CRT glow. Terminal aesthetics. Pixel-era nostalgia. Modern accessibility. No gen
 </tr>
 </table>
 
+## Which project is which?
+
+This public repository documents the original [Blogger site](https://yinyangyohackers.blogspot.com/) and its preservation work. The separate [YYYH web repository](https://github.com/vishwasaithalz/YYYH) powers a Vercel project. The private YinYangYo-Legacy-Ops repository holds operational material. A GitHub commit here does not change a Blogger article by itself.
+
 ## `> SYSTEM BOOT / THE ARCHIVE`
 
 ```text
