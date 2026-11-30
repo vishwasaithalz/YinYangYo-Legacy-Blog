@@ -1,18 +1,14 @@
 <div align="center">
 
-<img src="./assets/yinyangyo-archive-banner.svg" alt="YinYangYoHackers retro cyber archive banner, est. 2013" width="100%"/>
+<a href="https://yinyangyohackers.blogspot.com/"><img src="./assets/cyberforge-archive-banner.svg" alt="YinYangYoHackers CyberForge archive, green terminal glow and Yin Yang monitor emblem" width="100%"></a>
 
-<br/>
+### THE ORIGINAL INTERNET ARCHIVE / EST. 2013
 
-**A time capsule of the internet we grew up with. A tech archive that still has a pulse.**
+**Curiosity never expires.** Windows, Android, defensive security and internet culture from the Blogger years to today.
 
-<sub>ANDROID • WINDOWS • SECURITY LEARNING • INTERNET CULTURE • 2013 → TODAY</sub>
-
-<br/><br/>
-
-[![Explore the Blog](https://img.shields.io/badge/EXPLORE-THE%20ORIGINAL%20BLOG-00cda6?style=for-the-badge&labelColor=071625)](https://yinyangyohackers.blogspot.com/)
-[![Read the 2013 Archive](https://img.shields.io/badge/REWIND-THE%20LEGACY%20ARCHIVE-9d7cf0?style=for-the-badge&labelColor=071625)](https://yinyangyohackers.blogspot.com/#yyh-legacy-archive)
-[![Meet the Creator](https://img.shields.io/badge/CREATOR-VISHWAS%20AITHAL-2faad8?style=for-the-badge&labelColor=071625)](https://github.com/vishwasaithalz)
+[![OPEN BLOG](https://img.shields.io/badge/OPEN-BLOGGER_ARCHIVE-00FF41?style=for-the-badge&labelColor=021602)](https://yinyangyohackers.blogspot.com/)
+[![LEGACY](https://img.shields.io/badge/REWIND-25_ORIGINAL_POSTS-00FF41?style=for-the-badge&labelColor=021602)](https://yinyangyohackers.blogspot.com/#yyh-legacy-archive)
+[![CREATOR](https://img.shields.io/badge/CREATOR-VISHWAS_AITHAL-00FF41?style=for-the-badge&labelColor=021602)](https://github.com/vishwasaithalz)
 
 </div>
 
@@ -44,7 +40,7 @@ Keep original article links intact, improve readability, and distinguish legacy 
 
 **Old-school web × future tech**
 
-CRT glow. Terminal aesthetics. Pixel-era nostalgia. Modern accessibility. No generic corporate template energy.
+The live blog's CyberForge HUD: near-black panels, signal-green accents, sharp terminal labels and modern readable articles.
 
 </td>
 </tr>
@@ -151,6 +147,7 @@ A small selection of preserved article URLs. These point to the actual Blogger p
 YinYangYo-Legacy-Blog/
 ├── README.md
 ├── assets/
+│   ├── cyberforge-archive-banner.svg
 │   └── yinyangyo-archive-banner.svg
 └── YINYANGYO_LEGACY_BLOGGER_THEME_CANDIDATE.xml
 ```
