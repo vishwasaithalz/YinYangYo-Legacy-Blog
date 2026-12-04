@@ -1,0 +1,19 @@
+name: Validate guarded Blogger repair
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'repairs/blogger_layout_repair.py'
+      - '.github/workflows/validate-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XML parser
+        run: python3 -m pip install --disable-pip-version-check lxml
+      - name: Run guardrail fixtures
+        run: python3 repairs/blogger_layout_repair.py --self-test
