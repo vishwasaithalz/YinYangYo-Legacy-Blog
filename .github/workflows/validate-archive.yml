@@ -1,0 +1,25 @@
+name: Validate archive theme
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate XML and SVG well-formedness
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          theme = Path("YINYANGYO_LEGACY_BLOGGER_THEME_CANDIDATE.xml")
+          assert theme.is_file(), "Missing candidate theme"
+          files = [theme, *sorted(Path("assets").rglob("*.svg"))]
+          for path in files:
+              ET.parse(path)
+              print(f"Valid XML: {path}")
+          PY
