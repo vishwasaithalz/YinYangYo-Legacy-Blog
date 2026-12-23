@@ -4,7 +4,7 @@ This directory does not deploy or edit Blogger. The candidate theme in the repos
 
 ## What runs
 
-`.github/workflows/blog-health.yml` runs on relevant pushes and pull requests, manual dispatch, and weekly at Saturday 02:00 IST after the workflow is on the default branch. It runs offline tests, reads the public robots file and two sitemaps, checks initial metadata for three sample pages with a mobile user agent, and runs one mobile Lighthouse lab test for each. Results are in the workflow run's job summary. The audit warns about known problems instead of failing on them; network failures fail the job. No credentials, uploads, messages, auto-edits or paid service are used. An enabled GitHub Actions runner and available quota are still required; scheduled runs can be delayed or disabled by GitHub.
+`.github/workflows/blog-health.yml` runs on relevant pushes to main and pull requests, manual dispatch, and weekly at Saturday 02:00 IST after the workflow is on the default branch. It runs offline tests, reads the public robots file and two sitemaps, checks initial metadata for three sample pages with a mobile user agent, and runs one mobile Lighthouse lab test for each. Results are in the workflow run's job summary. The audit warns about known problems instead of failing on them; network failures fail the job. On HTTP 429 it stops further site requests, including Lighthouse. No credentials, uploads, messages, auto-edits or paid service are used. An enabled GitHub Actions runner and available quota are still required; scheduled runs can be delayed or disabled by GitHub.
 
 Run offline tests: `python3 -m unittest discover -s tests -v`.
 

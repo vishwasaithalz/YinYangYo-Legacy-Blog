@@ -2,6 +2,7 @@ name: Blogger public health checks
 
 on:
   push:
+    branches: [main]
     paths:
       - 'automation/**'
       - 'tests/test_blog_automation.py'

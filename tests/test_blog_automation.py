@@ -2,8 +2,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from automation.blog_audit import Page, mobile_rule_blocked, sitemap_urls
+from automation.blog_audit import Page, RateLimited, audit, mobile_rule_blocked, sitemap_urls
 from automation.prepare_robots import prepare
 from automation.lighthouse_summary import render
 from automation.prepare_theme import MARKER, TITLE, prepare as prepare_theme
@@ -21,6 +22,13 @@ class AutomationTests(unittest.TestCase):
 
     def test_robot_group_not_global(self):
         self.assertEqual(mobile_rule_blocked('User-agent: examplebot\nDisallow: /*?m=1\nUser-agent: *\nAllow: /\n'), [])
+
+    def test_rate_limit_stops_remaining_requests(self):
+        with patch('automation.blog_audit.fetch', side_effect=RateLimited('HTTP 429')) as get:
+            report, errors = audit()
+        self.assertEqual(get.call_count, 1)
+        self.assertEqual(errors, 1)
+        self.assertIn('HTTP 429', report)
 
     def test_page_detects_initial_metadata(self):
         page = Page()

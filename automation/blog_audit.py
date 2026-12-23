@@ -19,6 +19,10 @@ SAMPLES = ['/', '/2026/12/ethical-hacking-roadmap-2026-start-with.html',
            '/2013/05/how-to-recover-lost-files-in-hard-disk.html']
 
 
+class RateLimited(Exception):
+    pass
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -53,11 +57,16 @@ class Page(HTMLParser):
 
 def fetch(url, user_agent=UA):
     request = urllib.request.Request(url, headers={'User-Agent': user_agent})
-    with urllib.request.urlopen(request, timeout=25) as response:
-        raw = response.read(3_000_001)
-        if len(raw) > 3_000_000:
-            raise ValueError('Response exceeds 3 MB limit')
-        return response.status, response.geturl(), raw.decode('utf-8', 'replace')
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            raw = response.read(3_000_001)
+            if len(raw) > 3_000_000:
+                raise ValueError('Response exceeds 3 MB limit')
+            return response.status, response.geturl(), raw.decode('utf-8', 'replace')
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            raise RateLimited('HTTP 429 from Blogger; remaining site requests stopped') from exc
+        raise
 
 
 def mobile_rule_blocked(robots):
@@ -108,6 +117,9 @@ def audit():
         rules = mobile_rule_blocked(robots)
         add(lines, 'WARN' if rules else 'OK', 'Mobile robots rules',
             'Possible explicit mobile block: ' + ', '.join(rules) if rules else 'No explicit ?m=1 block found; review other rules separately.')
+    except RateLimited as exc:
+        add(lines, 'ERROR', 'robots.txt', exc)
+        return '\n'.join(lines) + '\n', 1
     except (OSError, ValueError) as exc:
         failures += 1
         add(lines, 'ERROR', 'robots.txt', exc)
@@ -119,6 +131,9 @@ def audit():
             own = [u for u in urls if urlparse(u).hostname == urlparse(BASE).hostname]
             all_urls.update(own)
             add(lines, 'OK' if own else 'WARN', path, f'{len(own)} same-host URLs; final: {final}')
+        except RateLimited as exc:
+            add(lines, 'ERROR', path, exc)
+            return '\n'.join(lines) + '\n', 1
         except (OSError, ValueError, ET.ParseError) as exc:
             failures += 1
             add(lines, 'ERROR', path, exc)
@@ -135,6 +150,9 @@ def audit():
             if 'noindex' in page.robots.lower(): warnings.append('noindex in initial HTML')
             add(lines, 'WARN' if warnings else 'OK', path,
                 f'mobile final: {final}; ' + (', '.join(warnings) or 'basic metadata present'))
+        except RateLimited as exc:
+            add(lines, 'ERROR', path, exc)
+            return '\n'.join(lines) + '\n', 1
         except (OSError, ValueError) as exc:
             failures += 1
             add(lines, 'ERROR', path, exc)
