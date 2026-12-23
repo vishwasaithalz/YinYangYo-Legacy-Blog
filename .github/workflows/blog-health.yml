@@ -1,0 +1,52 @@
+name: Blogger public health checks
+
+on:
+  push:
+    paths:
+      - 'automation/**'
+      - 'tests/test_blog_automation.py'
+      - '.github/workflows/blog-health.yml'
+  pull_request:
+    paths:
+      - 'automation/**'
+      - 'tests/test_blog_automation.py'
+      - '.github/workflows/blog-health.yml'
+  workflow_dispatch:
+  schedule:
+    # Saturday 02:00 in India (Friday 20:30 UTC).
+    - cron: '30 20 * * 5'
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test offline patchers and parsers
+        run: python3 -m unittest discover -s tests -v
+      - name: Audit public Blogger pages
+        run: |
+          status=0
+          python3 automation/blog_audit.py --output /tmp/blog-health.md || status=$?
+          cat /tmp/blog-health.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Install Lighthouse
+        run: npm install --no-save --ignore-scripts lighthouse@12.8.2
+      - name: Measure mobile pages
+        run: |
+          set -eu
+          mkdir -p /tmp/yyh-lighthouse
+          urls=(
+            'https://yinyangyohackers.blogspot.com/'
+            'https://yinyangyohackers.blogspot.com/2026/12/ethical-hacking-roadmap-2026-start-with.html'
+            'https://yinyangyohackers.blogspot.com/2013/05/how-to-recover-lost-files-in-hard-disk.html'
+          )
+          i=0
+          for url in "${urls[@]}"; do
+            ./node_modules/.bin/lighthouse "$url" --quiet --chrome-flags='--headless --no-sandbox --disable-dev-shm-usage' --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="/tmp/yyh-lighthouse/$i.json"
+            i=$((i + 1))
+          done
+          python3 automation/lighthouse_summary.py /tmp/yyh-lighthouse/0.json /tmp/yyh-lighthouse/1.json /tmp/yyh-lighthouse/2.json | tee -a "$GITHUB_STEP_SUMMARY"
