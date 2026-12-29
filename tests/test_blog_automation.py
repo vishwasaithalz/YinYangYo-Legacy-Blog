@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from automation.blog_audit import Page, RateLimited, audit, mobile_rule_blocked, sitemap_urls
+from automation.blog_audit import (Page, RateLimited, audit, mobile_rule_blocked,
+                                  sitemap_urls, missing_protected_urls, PROTECTED_FILE)
 from automation.prepare_robots import prepare
 from automation.lighthouse_summary import render
 from automation.prepare_theme import MARKER, TITLE, prepare as prepare_theme
@@ -28,6 +29,24 @@ class AutomationTests(unittest.TestCase):
             report, errors = audit()
         self.assertEqual(get.call_count, 1)
         self.assertEqual(errors, 1)
+        self.assertIn('HTTP 429', report)
+
+    def test_protected_sitemap_allows_new_articles(self):
+        urls = PROTECTED_FILE.read_text(encoding='utf-8').splitlines()
+        self.assertEqual(len(urls), 25)
+        self.assertEqual(missing_protected_urls(urls + ['https://yinyangyohackers.blogspot.com/new.html']), [])
+        self.assertEqual(missing_protected_urls(urls[1:]), [urls[0]])
+
+    def test_protected_sitemap_is_checked_before_rate_limit(self):
+        urls = PROTECTED_FILE.read_text(encoding='utf-8').splitlines()
+        sitemap = '<urlset>' + ''.join('<url><loc>' + u + '</loc></url>' for u in urls) + '</urlset>'
+        with patch('automation.blog_audit.fetch', side_effect=[
+            (200, '', 'User-agent: *\nAllow: /'), (200, '', sitemap),
+            (200, '', '<urlset/>'), RateLimited('HTTP 429')]) as get:
+            report, errors = audit()
+        self.assertEqual(get.call_count, 4)
+        self.assertEqual(errors, 1)
+        self.assertIn('All 25 exact legacy URLs', report)
         self.assertIn('HTTP 429', report)
 
     def test_page_detects_initial_metadata(self):

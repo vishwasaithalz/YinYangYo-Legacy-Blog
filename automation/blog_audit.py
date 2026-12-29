@@ -15,6 +15,7 @@ UA = 'YinYangYoArchiveAudit/1.0 (public site health check)'
 MOBILE = ('Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 '
           '(KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36')
 SITEMAPS = ['/sitemap.xml', '/sitemap-pages.xml']
+PROTECTED_FILE = Path(__file__).with_name('protected-legacy-urls.txt')
 SAMPLES = ['/', '/2026/12/ethical-hacking-roadmap-2026-start-with.html',
            '/2013/05/how-to-recover-lost-files-in-hard-disk.html']
 
@@ -101,6 +102,16 @@ def sitemap_urls(text):
             if element.tag.rsplit('}', 1)[-1] == 'loc' and element.text]
 
 
+def missing_protected_urls(sitemap, manifest=PROTECTED_FILE):
+    """Compare exact public legacy permalinks; new articles are allowed."""
+    expected = set(manifest.read_text(encoding='utf-8').splitlines())
+    if len(expected) != 25 or any(
+            not u.startswith(BASE + '/') or not u.endswith('.html')
+            for u in expected):
+        raise ValueError('Invalid protected legacy URL manifest')
+    return sorted(expected - set(sitemap))
+
+
 def add(lines, state, label, detail):
     detail = re.sub(r'\s+', ' ', str(detail)).replace('|', '\\|')[:280]
     lines.append(f'| {state} | {label} | {detail} |')
@@ -131,6 +142,16 @@ def audit():
             own = [u for u in urls if urlparse(u).hostname == urlparse(BASE).hostname]
             all_urls.update(own)
             add(lines, 'OK' if own else 'WARN', path, f'{len(own)} same-host URLs; final: {final}')
+            if path == '/sitemap.xml':
+                missing = missing_protected_urls(own)
+                if missing:
+                    failures += 1
+                    add(lines, 'ERROR', 'Protected legacy URLs',
+                        f'{len(missing)} of 25 absent from the article sitemap')
+                    for url in missing:
+                        add(lines, 'ERROR', 'Absent permalink', url)
+                else:
+                    add(lines, 'OK', 'Protected legacy URLs', 'All 25 exact legacy URLs are in the article sitemap')
         except RateLimited as exc:
             add(lines, 'ERROR', path, exc)
             return '\n'.join(lines) + '\n', 1

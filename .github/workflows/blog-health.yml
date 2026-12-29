@@ -21,13 +21,27 @@ permissions:
   contents: read
 
 jobs:
-  checks:
+  offline:
+    name: Offline patcher and parser guardrails
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test offline patchers and parsers
+        run: python3 -m unittest discover -s tests -v
+  live:
+    name: Live Blogger and Lighthouse checks
+    # Avoid repeated site requests during code changes and pull requests.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: offline
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Test offline patchers and parsers
-        run: python3 -m unittest discover -s tests -v
+        with:
+          persist-credentials: false
       - name: Audit public Blogger pages
         run: |
           status=0
