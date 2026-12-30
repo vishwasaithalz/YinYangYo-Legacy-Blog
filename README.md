@@ -70,7 +70,7 @@ This public repository documents the original [Blogger site](https://yinyangyoha
 
 ## 🎮 Play the YinYangYoHackers Arcade
 
-**[Open the live YYYH Arcade](https://yinyangyo-arcade.karmapsych.chatgpt.site/)** — the separate game site built for the blog. It is hosted independently; this link does not add or install the games on Blogger. A [responsive Blogger link gadget](repairs/YYYH_ARCADE_GADGET.html) is staged for a future verified integration; it has not been applied to the live blog.
+**[Open the live YYYH Arcade](https://yinyangyo-arcade.karmapsych.chatgpt.site/)**, the separate game site built for the blog. The live Blogger homepage now links to the Arcade in both the main navigation and featured portal (verified 30 December 2026). Games are hosted independently; the original Blogger articles and theme remain intact.
 
 <p align="center"><a href="https://yinyangyo-arcade.karmapsych.chatgpt.site/"><img src="./assets/yinyangyo-archive-banner.svg" width="90%" alt="YinYangYoHackers archive artwork"></a></p>
 
@@ -192,6 +192,10 @@ Theme experiments are kept separate so a prettier GitHub page doesn't accidental
      │ Android + PC hacks  │ new internet       │ safer guides
      │ classic widgets     │ platforms evolve   │ new visual era
 ```
+
+## License and content rights
+
+The original software and code in this repository are available under the [MIT License](LICENSE). Blog articles, branding, artwork and third-party components are not relicensed by this notice; their respective rights and terms remain applicable.
 
 ## `> CONNECT TO THE HUMAN`
 
